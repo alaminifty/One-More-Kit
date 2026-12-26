@@ -207,6 +207,39 @@
 <section class="follow" id="follow" aria-labelledby="h-follow">
   <div class="wrap"><h2 id="h-follow">Join the adda</h2><ul id="links"></ul></div>
 </section>
+<section class="app" id="app" aria-labelledby="h-app">
+  <div class="wrap app-grid">
+    <div class="app-copy">
+      <p class="app-eyebrow"><span class="dot" aria-hidden="true"></span>Android beta · v0.1.0</p>
+      <h2 id="h-app">Take the<br>collection<br>with you.</h2>
+      <p class="app-lede">Browse kits, take the quiz, chat in the adda and climb the leaderboard, all from your phone. It’s an early test build, so tell me what breaks.</p>
+      <a class="app-cta" href="https://github.com/alaminifty/One-More-Kit/releases/download/v0.1.0/One-More-Kit-v0.1.0.apk" download>
+        <img src="images/omk-app-icon.png" width="44" height="44" alt="" loading="lazy">
+        <span><b>Download the app</b><small>Free APK for Android · about 97 MB</small></span>
+        <svg aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      <ol class="app-steps">
+        <li><span>1</span>Tap the button and save the file.</li>
+        <li><span>2</span>Open it and allow installs from your browser.</li>
+        <li><span>3</span>If Play Protect warns you: <em>More details → Install anyway.</em></li>
+      </ol>
+      <p class="app-note">Not on the Play Store yet. The file is built straight from this project, nothing else is bundled.</p>
+    </div>
+    <div class="app-visual" aria-hidden="true">
+      <div class="ap-phone">
+        <div class="ap-screen">
+          <div class="s-top"><span></span><span></span></div>
+          <img src="images/omk-app-icon.png" width="96" height="96" alt="" loading="lazy">
+          <p class="s-title">One More Kit</p>
+          <p class="s-sub">Your kits, your story.</p>
+          <div class="s-card"><i></i><div><b>Tonight’s pick</b><small>Quiz · 10 questions</small></div></div>
+          <div class="s-card alt"><i></i><div><b>Adda</b><small>3 new messages</small></div></div>
+        </div>
+      </div>
+      <span class="ap-ring r1"></span><span class="ap-ring r2"></span>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="foot"><div class="wrap"><img src="images/logo-full.png" width="810" height="610" alt="One More Kit" loading="lazy">
@@ -230,5 +263,15 @@
 <script src="js/main.js"></script>
 <script src="js/games.js"></script>
 <script src="js/league.js"></script>
+<div class="app-pill" id="appPill" role="dialog" aria-label="App available"><span class="d" aria-hidden="true"></span><span>App available</span><a class="go" href="https://github.com/alaminifty/One-More-Kit/releases/download/v0.1.0/One-More-Kit-v0.1.0.apk" download>Download</a><button class="x" type="button" aria-label="Close">×</button></div>
+<script>
+(function(){
+ var k="omk-app-pill",el=document.getElementById("appPill");
+ if(!el||localStorage.getItem(k))return;
+ setTimeout(function(){el.classList.add("on")},4000);
+ el.querySelector(".x").onclick=function(){el.classList.remove("on");localStorage.setItem(k,"1")};
+ el.querySelector(".go").onclick=function(){localStorage.setItem(k,"1");el.classList.remove("on")};
+})();
+</script>
 </body>
 </html>
