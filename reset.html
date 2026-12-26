@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One More Kit · New password</title>
+<style>
+  body{margin:0;background:#41436A;color:#1B1B30;font-family:Onest,system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+  .card{background:#F7F2E7;border:2px solid #1B1B30;border-radius:16px;padding:24px;max-width:420px;width:100%;box-shadow:0 5px 0 #1B1B30}
+  h1{font-family:"Big Shoulders",Impact,"Arial Narrow",sans-serif;text-transform:uppercase;font-size:40px;margin:0 0 8px;line-height:.95}
+  p{margin:8px 0;line-height:1.5}
+  label{display:block;font-weight:600;margin-top:14px}
+  input{width:100%;box-sizing:border-box;min-height:44px;border:2px solid #1B1B30;border-radius:12px;padding:10px 12px;font-size:16px;margin-top:6px;background:#fff}
+  button{width:100%;min-height:48px;margin-top:18px;border:2px solid #1B1B30;border-radius:12px;background:#F4446B;color:#1B1B30;font-weight:700;font-size:16px;cursor:pointer}
+  button:disabled{opacity:.5}
+  .err{color:#A81F42;font-weight:600;margin-top:12px}
+  .muted{color:#41436A;font-size:14px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>New password</h1>
+  <div id="msg" class="muted">Checking your link…</div>
+  <form id="form" hidden>
+    <label for="p1">New password</label>
+    <input id="p1" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="p2">Type it again</label>
+    <input id="p2" type="password" autocomplete="new-password" minlength="8" required>
+    <button id="save" type="submit">Save new password</button>
+    <div id="err" class="err" role="alert"></div>
+  </form>
+  <div id="done" hidden>
+    <p><b>Your password is changed.</b></p>
+    <p class="muted">Go back to the One More Kit app and sign in with the new password.</p>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://zoghrkkebkvpruxmudoe.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_hZykb9KEeqkJIdRHCpiHhQ_Pawn5oMG';
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, detectSessionInUrl: false } });
+
+  const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const access = params.get('access_token');
+  const refresh = params.get('refresh_token');
+  const msg = document.getElementById('msg');
+  const form = document.getElementById('form');
+  const err = document.getElementById('err');
+
+  (async () => {
+    if (!access || !refresh) {
+      msg.textContent = 'This page needs the reset link from your email. Request a new link from the app.';
+      return;
+    }
+    const { error } = await sb.auth.setSession({ access_token: access, refresh_token: refresh });
+    if (error) {
+      msg.textContent = 'This link has expired. Request a new link from the app.';
+      return;
+    }
+    msg.textContent = 'Choose a new password, at least 8 characters.';
+    form.hidden = false;
+  })();
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.textContent = '';
+    const p1 = document.getElementById('p1').value;
+    const p2 = document.getElementById('p2').value;
+    if (p1.length < 8) { err.textContent = 'Use at least 8 characters.'; return; }
+    if (p1 !== p2) { err.textContent = 'The two passwords do not match.'; return; }
+    const btn = document.getElementById('save');
+    btn.disabled = true;
+    const { error } = await sb.auth.updateUser({ password: p1 });
+    btn.disabled = false;
+    if (error) { err.textContent = 'Could not save. Request a new link and try again.'; return; }
+    await sb.auth.signOut();
+    form.hidden = true;
+    msg.hidden = true;
+    document.getElementById('done').hidden = false;
+  });
+</script>
+</body>
+</html>

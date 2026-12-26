@@ -1,0 +1,28 @@
+# Rebuilds the site when you change something, and every 3 hours for fresh Premier League data.
+name: Website
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.out.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow pillow-heif
+      - run: python tools/build.py
+      - run: mkdir _site && cp -r index.html css js data vendor fonts images _site/
+      - uses: actions/upload-pages-artifact@v3
+      - id: out
+        uses: actions/deploy-pages@v4
