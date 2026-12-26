@@ -1,0 +1,24 @@
+ONE MORE KIT: PHOTO FOLDERS
+
+Drop your photos in, zip this whole "photos" folder, and send it to Claude. That's all.
+
+01-kits/        One folder per shirt, inside the right group:
+                premier-league / national-teams / european-clubs / other
+
+                Name each shirt folder like this:
+                001_Manchester United_1998-99_Home
+
+                (number _ team _ season _ version. Season and version can be left out.)
+
+                Inside it, name the photos by what they show:
+                front.jpg   back.jpg   crest.jpg   collar.jpg   fabric.jpg   worn.jpg
+                Only "front" is needed. Optional: note.txt with one or two lines about the shirt.
+
+02-matchday/    TV, snacks, reactions. The file name becomes the caption:
+                derby day face.jpg  ->  "derby day face"
+03-wearing/     You wearing the shirts. Same caption rule.
+04-portrait/    One photo of you.
+05-logo/        Your personal logo. Already filled from alaminifty.com.
+                icon = the small one in the menu, full = the wide one in the profile.
+
+iPhone photos (HEIC) are fine. Big files are fine. Resizing happens automatically.
